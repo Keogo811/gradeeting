@@ -7,26 +7,14 @@
   <title>Guess Who? — GRADEETING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
   <style>
-    :root {
-      --cream: #FFF8F2; --cream-deep: #FDEFE6; --white: #FFFFFF;
-      --rose: #E85D75; --rose-deep: #C73E56; --rose-soft: #FBD5DC;
-      --honey: #FFB627; --honey-soft: #FFE4A8; --text: #3D2C2F;
-      --text-muted: #8B7276; --border: #F3E1DA;
-      --shadow-md: 0 4px 16px rgba(199, 62, 86, 0.08); --shadow-lg: 0 15px 35px rgba(0,0,0,0.15);
-    }
-    [data-theme="dark"] {
-      --cream: #1E1819; --cream-deep: #2A2123; --white: #2E2527;
-      --rose: #F07C90; --rose-deep: #E85D75; --rose-soft: #4A2C33;
-      --honey: #FFB627; --honey-soft: #4A3A1E; --text: #F5EBE8;
-      --text-muted: #B8A2A5; --border: #3E2F32; --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
     
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     body {
-      font-family: 'Nunito', system-ui, sans-serif; background: var(--cream);
+      font-family: var(--font-ui); background: var(--cream);
       background-image: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
       background-attachment: fixed; color: var(--text); min-height: 100vh;
       display: flex; flex-direction: column; align-items: center;
@@ -50,10 +38,10 @@
       100% { transform: translateY(-20px) rotate(5deg); }
     }
 
-    .back-home { position: fixed; top: 1.5rem; left: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem; background: var(--white); border: 2px solid var(--rose-soft); color: var(--rose-deep); font-family: 'Fredoka', sans-serif; font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; box-shadow: var(--shadow-md); z-index: 100; }
+    .back-home { position: fixed; top: 1.5rem; left: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem; background: var(--white); border: 2px solid var(--rose-soft); color: var(--rose-deep); font-family: var(--font-ui); font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; box-shadow: var(--shadow-md); z-index: 100; }
     
     .game-header { text-align: center; margin-top: 3rem; margin-bottom: 2rem; z-index: 10; position: relative; }
-    .game-header h1 { font-family: 'Fredoka', sans-serif; font-size: 2.8rem; color: var(--rose-deep); margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .game-header h1 { font-family: var(--font-ui); font-size: 2.8rem; color: var(--rose-deep); margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     .clue-box { 
       background: var(--white); padding: 1.2rem 2.5rem; border-radius: 16px; box-shadow: var(--shadow-lg);
       border: 3px solid var(--honey); display: inline-block; font-size: 1.1rem; font-weight: 600;
@@ -66,7 +54,7 @@
     }
     @keyframes shine { 100% { left: 200%; } }
     
-    .clue-highlight { color: var(--rose); font-family: 'Fredoka', sans-serif; font-size: 1.3rem; }
+    .clue-highlight { color: var(--rose); font-family: var(--font-ui); font-size: 1.3rem; }
 
     .board {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -96,7 +84,7 @@
     .player-card img { width: 100%; height: 130px; object-fit: cover; pointer-events: none; border-bottom: 2px solid rgba(255,255,255,0.2); }
     
     .player-info { padding: 0.8rem 0.5rem; text-align: center; }
-    .player-name { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--rose-deep); font-weight: 600; line-height: 1.2; }
+    .player-name { font-family: var(--font-ui); font-size: 1rem; color: var(--rose-deep); font-weight: 600; line-height: 1.2; }
     [data-theme="dark"] .player-name { color: var(--honey); }
     .player-class { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.3rem; font-weight: 700; }
 
@@ -122,11 +110,11 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       z-index: 1000; color: white; text-align: center; padding: 2rem; transition: opacity 0.4s;
     }
-    .overlay h2 { font-family: 'Fredoka', sans-serif; font-size: 2.8rem; color: var(--honey); margin-bottom: 1rem; }
+    .overlay h2 { font-family: var(--font-ui); font-size: 2.8rem; color: var(--honey); margin-bottom: 1rem; }
     .overlay p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 450px; line-height: 1.6; }
     .overlay button { 
       background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%); color: white; border: none; padding: 1rem 2.5rem; border-radius: 999px; 
-      font-family: 'Fredoka', sans-serif; font-size: 1.2rem; cursor: pointer; 
+      font-family: var(--font-ui); font-size: 1.2rem; cursor: pointer; 
       box-shadow: 0 4px 15px rgba(232, 93, 117, 0.4); transition: transform 0.2s;
     }
     .overlay button:hover { transform: scale(1.05); }
@@ -137,7 +125,7 @@
     .customize-panel.active { display: block; animation: slideUp 0.2s ease; }
     @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .customize-panel button, .customize-panel select { width: 100%; padding: 0.6rem; margin-bottom: 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--cream); font-family: inherit; font-size: 0.95rem; cursor: pointer; color: var(--text); }
-    .customize-panel button { display: flex; justify-content: space-between; font-family: 'Fredoka'; }
+    .customize-panel button { display: flex; justify-content: space-between; font-family: var(--font-ui); }
     .customize-panel button:hover { background: var(--rose-soft); }
 
     @media (max-width: 600px) {
@@ -149,6 +137,7 @@
       .fixed-deco { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="css/games.css">
 </head>
 <body>
   <div class="fixed-deco d1">🔍</div>
@@ -297,7 +286,7 @@
     async function startGame() {
       introScreen.classList.add("hidden");
       winScreen.classList.add("hidden");
-      board.innerHTML = '<p style="text-align:center; grid-column: 1/-1; font-family: Fredoka; color: var(--rose-deep);">Shuffling suspects...</p>';
+      board.innerHTML = '<p style="text-align:center; grid-column: 1/-1;  color: var(--rose-deep);">Shuffling suspects...</p>';
       isGameOver = false;
 
       if (volunteers.length === 0) {

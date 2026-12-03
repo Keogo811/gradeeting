@@ -1,0 +1,76 @@
+/* =====================================================================
+   Gradeeting — games (Guess Who?, Swipe & Meet).
+   Loaded after each game's own <style>: keeps their layout and
+   mechanics, swaps the look for the shared design (css/theme.css).
+   ===================================================================== */
+
+body { background: var(--paper) !important; background-image: none !important; color: var(--ink); font-family: var(--font-ui); }
+
+/* No floating bees, flowers or background icons */
+.fixed-deco, .bg-decorations, .bg-icon, .sun-rays { display: none !important; }
+
+/* Back button: quiet, like the app's secondary buttons */
+.back-home {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  font: 600 0.95rem var(--font-ui) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+.back-home:hover { background: var(--surface-2) !important; transform: none !important; }
+
+/* Titles: no glow, no gradient */
+h1, h2, .game-header h1, #instructions h1, .overlay h2 {
+  font-family: var(--font-ui) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  text-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+/* Names are written on the name tag: marker font */
+.player-name, .card-name, .match-name {
+  font-family: var(--font-name) !important;
+  color: var(--sticker-ink) !important;
+  font-weight: 600 !important;
+}
+.clue-highlight { font-family: var(--font-ui) !important; color: var(--rose) !important; font-weight: 800; }
+
+/* Cards: solid surfaces instead of gradients */
+.player-card, [data-theme="dark"] .player-card {
+  background: var(--sticker) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--sticker-shadow) !important;
+  color: var(--sticker-ink);
+}
+.card, [data-theme="dark"] .card {
+  background: var(--sticker) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--sticker-ink);
+}
+.card .card-info, .card p { color: #5b4850; }
+
+/* Primary buttons: solid rose */
+.start-btn, #instructions .start-btn, .overlay button, .restart-btn, .play-again-btn {
+  background: var(--rose) !important;
+  color: #fff !important;
+  font: 700 1.05rem var(--font-ui) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.start-btn:hover, .overlay button:hover, .restart-btn:hover { background: var(--rose-strong) !important; }
+
+/* Overlays and panels */
+.overlay, #instructions, .end-screen { font-family: var(--font-ui); }
+.customize-fab { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+.customize-panel { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--r-md) !important; }
+.customize-panel button, .customize-panel select { font-family: var(--font-ui) !important; background: var(--surface) !important; border: 1px solid var(--line) !important; }
+.lang-toggle { font-family: var(--font-ui) !important; }
+
+/* Swipe & Meet: keep the "NOPE / LIKE" hint on each side, drop the giant emoji */
+.side-icon { display: none !important; }
+.side-text { font-size: 2.4rem !important; letter-spacing: 0.3em !important; opacity: 0.22 !important; font-weight: 800 !important; }
+.side-bg.left { color: var(--rose) !important; }
+.side-bg.right { color: var(--ok) !important; }
