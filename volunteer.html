@@ -7,68 +7,34 @@
   <title>Volunteer Hub — GRADEETING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* Tes styles restent les mêmes, je n'y touche pas */
-    :root { --cream: #FFF8F2; --cream-deep: #FDEFE6; --white: #FFFFFF; --rose: #E85D75; --rose-deep: #C73E56; --rose-soft: #FBD5DC; --honey: #FFB627; --honey-soft: #FFE4A8; --text: #3D2C2F; --text-muted: #8B7276; --border: #F3E1DA; --shadow-sm: 0 2px 8px rgba(199, 62, 86, 0.06); --shadow-md: 0 4px 16px rgba(199, 62, 86, 0.08); --radius: 16px; --radius-lg: 24px; }
-    [data-theme="dark"] { --cream: #1E1819; --cream-deep: #2A2123; --white: #2E2527; --rose: #F07C90; --rose-deep: #E85D75; --rose-soft: #4A2C33; --honey: #FFB627; --honey-soft: #4A3A1E; --text: #F5EBE8; --text-muted: #B8A2A5; --border: #3E2F32; --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3); --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35); }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Nunito', system-ui, sans-serif; background: var(--cream); background-image: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%); background-attachment: fixed; color: var(--text); padding: 1.5rem; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
-    .deco-flower { position: fixed; top: 50%; transform: translateY(-50%); font-size: 12rem; opacity: 0.15; z-index: 0; pointer-events: none; filter: drop-shadow(0 0 20px rgba(199, 62, 86, 0.3)); }
-    .deco-flower.left { left: -3rem; color: var(--rose); } .deco-flower.right { right: -3rem; color: var(--honey); transform: translateY(-50%) scaleX(-1); }
-    [data-theme="dark"] .deco-flower { opacity: 0.08; }
-    .deco-bee { position: fixed; font-size: 2.5rem; z-index: 0; pointer-events: none; animation: float-bee 6s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
-    .deco-bee.one { top: 15%; right: 10%; animation-delay: 0s; } .deco-bee.two { bottom: 20%; left: 8%; animation-delay: -3s; font-size: 2rem; }
-    @keyframes float-bee { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(10deg); } }
-    .sun-rays { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 200vmax; height: 200vmax; pointer-events: none; z-index: 0; background: repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg, rgba(255, 182, 39, 0.09) 3deg, transparent 6deg, transparent 10deg, rgba(255, 182, 39, 0.06) 13deg, transparent 16deg); -webkit-mask-image: radial-gradient(ellipse 60% 90% at 50% 0%, black 0%, rgba(0,0,0,0.6) 35%, transparent 75%); mask-image: radial-gradient(ellipse 60% 90% at 50% 0%, black 0%, rgba(0,0,0,0.6) 35%, transparent 75%); opacity: 0.85; }
-    [data-theme="dark"] .sun-rays { background: repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg, rgba(232, 93, 117, 0.07) 3deg, transparent 6deg, transparent 10deg, rgba(255, 182, 39, 0.05) 13deg, transparent 16deg); opacity: 0.7; }
-    .page { max-width: 850px; margin: 0 auto; position: relative; z-index: 1; }
-    .header { text-align: center; margin-bottom: 2rem; padding-top: 1rem; } .header h1 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 2.2rem; color: var(--rose-deep); margin-bottom: 0.3rem; } .header p { color: var(--text-muted); font-family: 'Fredoka', sans-serif; }
-    .back-home { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--white); border: 2px solid var(--rose-soft); color: var(--rose-deep); font-family: 'Fredoka', sans-serif; font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; margin-bottom: 1rem; box-shadow: var(--shadow-sm); transition: all 0.15s; } .back-home:hover { background: var(--rose-soft); transform: translateX(-2px); }
-    .card { background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border-top: 6px solid var(--rose); margin-bottom: 2rem; position: relative; z-index: 1; }
-    .hidden { display: none !important; }
-    label { display: block; font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--text); }
-    input[type="text"], input[type="email"], input[type="url"], textarea, select { width: 100%; padding: 0.8rem; border: 2px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 0.95rem; background: var(--cream); color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-soft); background: var(--white); }
-    input:disabled { background: #eaeaea; cursor: not-allowed; color: #888; } [data-theme="dark"] input:disabled { background: #1a1516; color: #666; }
-    button { background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 999px; font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1rem; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: var(--shadow-sm); }
-    button:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } button:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-    .message { margin-top: 1rem; text-align: center; font-size: 0.9rem; } .message.success { color: #2b7a4b; font-weight: 600; } .message.error { color: var(--rose-deep); font-weight: 600; }
-    .contact-admin-notice { background: var(--honey-soft); border-left: 4px solid var(--honey); padding: 1rem 1.2rem; border-radius: 10px; margin-top: 1.5rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; color: #4a2c00; }
-    [data-theme="dark"] .contact-admin-notice { background: #4A3A1E; color: #F5EBE8; border-left-color: var(--honey); }
-    .contact-admin-notice span.icon { font-size: 1.5rem; }
-    .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top-color: var(--honey); } .dash-header h2 { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--rose-deep); margin-bottom: 0.2rem; }
-    .logout-btn { width: auto; background: var(--rose-soft); color: var(--rose-deep); border: 2px solid var(--rose); padding: 0.5rem 1rem; font-size: 0.9rem; }
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1; }
-    .metric-card { background: var(--white); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); text-align: center; border-top: 4px solid var(--honey); }
-    .metric-value { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 2rem; color: var(--rose-deep); line-height: 1; margin-bottom: 0.4rem; } .metric-label { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 0.85rem; color: var(--text-muted); }
-    .section-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--text); margin-bottom: 1rem; border-bottom: 2px dashed var(--rose-soft); padding-bottom: 0.5rem; }
-    .comment-item { background: var(--white); padding: 1.2rem 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 1rem; border-left: 5px solid var(--honey-soft); position: relative; z-index: 1; }
-    .comment-sentiment { font-family: 'Fredoka', sans-serif; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; letter-spacing: 0.05em; } .comment-sentiment.positive { color: #2b7a4b; } .comment-sentiment.negative { color: var(--rose-deep); }
-    .comment-body { font-size: 1rem; margin-bottom: 1rem; color: var(--text); }
-    .reply-form textarea { min-height: 70px; resize: vertical; margin-bottom: 0.5rem; } .reply-form button { width: auto; padding: 0.5rem 1.2rem; font-size: 0.9rem; }
-    .existing-reply { background: var(--honey-soft); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--honey); font-size: 0.95rem; margin-top: 1rem; color: #4a2c00; }
-    [data-theme="dark"] .existing-reply { background: #4A3A1E; color: #F5EBE8; border-left-color: var(--honey); } .existing-reply strong { display: block; font-family: 'Fredoka', sans-serif; margin-bottom: 0.2rem; }
-    @media (max-width: 600px) { .card { padding: 1.5rem; } .dash-header { flex-direction: column; text-align: center; } .metrics-grid { grid-template-columns: 1fr; } .deco-flower { font-size: 8rem; top: 20%; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <div class="sun-rays" aria-hidden="true"></div>
-  <div class="deco-flower left" aria-hidden="true">🌻</div>
-  <div class="deco-flower right" aria-hidden="true">🌺</div>
-  <div class="deco-bee one" aria-hidden="true">🐝</div>
-  <div class="deco-bee two" aria-hidden="true">🐝</div>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</a>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html#faces">Faces</a>
+        <a class="tab" href="index.html#play">Play</a>
+        <a class="tab" href="index.html#about">About</a>
+      </nav>
+      <div class="appbar-actions"><span id="lang-slot"></span></div>
+    </div>
+  </header>
+
 
   <div class="page">
     <div class="header">
       <a href="index.html" class="back-home">← Back to Gradeeting</a>
-      <h1>🌸 Volunteer Hub</h1>
+      <h1>Volunteer Hub</h1>
       <p>Manage your profile and reply to your comments</p>
     </div>
 
     <!-- VUE D'ERREUR (Si pas de token) -->
-    <div id="error-view" class="card hidden" style="text-align: center; border-top-color: var(--rose-deep);">
-      <h2 style="font-family: Fredoka; color: var(--rose-deep); margin-bottom: 1rem;">🔒 Access Denied</h2>
+    <div id="error-view" class="card hidden" style="text-align: center;">
+      <h2 style="color: var(--rose-deep); margin-bottom: 1rem;">🔒 Access Denied</h2>
       <p style="margin-bottom: 1.5rem;">You need a valid login link to access this page, 🚨this link is given to you by the admin🚨.</p>
       <p style="font-size: 0.95rem; color: var(--text-muted);">Please check your messages (WhatsApp or Email) for the personal link the admin sent you.</p>
       <div class="contact-admin-notice" style="text-align: left; margin-top: 2rem;">
@@ -92,11 +58,11 @@
           <div class="metric-value" id="metric-total">0</div>
           <div class="metric-label">Total Comments</div>
         </div>
-        <div class="metric-card" style="border-top-color: #2b7a4b;">
+        <div class="metric-card" style="">
           <div class="metric-value" id="metric-replied">0</div>
           <div class="metric-label">Replies Sent</div>
         </div>
-        <div class="metric-card" style="border-top-color: var(--rose-deep);">
+        <div class="metric-card" style="">
           <div class="metric-value" id="metric-pending">0</div>
           <div class="metric-label">Awaiting Reply</div>
         </div>
@@ -239,7 +205,7 @@
           <div class="comment-body">"${escapeHtml(c.body)}"</div>
           ${replyHtml}
         `;
-        commentsList.appendChild(div);
+        list.appendChild(div);
       }); // <--- Ligne 242 : Fin de la boucle forEach
 
       // --- AJOUTE LE NOUVEAU CODE ICI ---

@@ -4,394 +4,375 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="js/i18n.js"></script>
-  <title>GRADEETING</title>
+  <title>Gradeeting</title>
+  <meta name="description" content="Put names to faces at Aivancity. Students and teachers who'd like you to say hi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <div class="floral-band floral-band-left" aria-hidden="true"></div>
-  <div class="floral-band floral-band-right" aria-hidden="true"></div>
-
-  <!-- Rayons de soleil statiques venant du haut -->
-  <div class="sun-rays" aria-hidden="true"></div>
-
-  <!-- Pétales qui tombent en arrière-plan -->
-  <div class="petals-container" aria-hidden="true">
-    <span class="petal" style="left: 4%; animation-duration: 18s; animation-delay: 0s;">🌸</span>
-    <span class="petal" style="left: 22%; animation-duration: 20s; animation-delay: 8s;">🌷</span>
-    <span class="petal" style="left: 38%; animation-duration: 24s; animation-delay: 2s;">🌸</span>
-    <span class="petal" style="left: 52%; animation-duration: 19s; animation-delay: 11s;">🌺</span>
-    <span class="petal" style="left: 68%; animation-duration: 21s; animation-delay: 6s;">🌸</span>
-    <span class="petal" style="left: 88%; animation-duration: 17s; animation-delay: 9s;">🌸</span>
-    <span class="petal" style="left: 96%; animation-duration: 23s; animation-delay: 5s;">🌸</span>
-  </div>
 
   <!-- Bandeau d'annonce -->
   <div id="announcement" class="announcement hidden">
-    <span class="announcement-text">
-      🎉 Gradeeting v36 is live — Working Volunteer Hub, Magic Links, and two 🎮NEW GAMES🎮!
-    </span>
-    <button id="announcement-close" class="announcement-close" aria-label="Close" type="button">✕</button>
+    <div class="page announcement-inner">
+      <span class="announcement-text">
+        🎉 Gradeeting v36 is live — Working Volunteer Hub, Magic Links, and two 🎮NEW GAMES🎮!
+      </span>
+      <button id="announcement-close" class="announcement-close" aria-label="Close" type="button">✕</button>
+    </div>
   </div>
 
-  <header class="site-header">
-    <div class="menu-wrapper">
-      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" type="button">
-        <span class="menu-icon">☰</span> <span class="menu-text">Menu</span>
-      </button>
-      <div id="menu-dropdown" class="menu-dropdown hidden">
-        <a href="volunteer.html" class="menu-item highlight-item">🔐 Volunteer Hub</a>
-        <a href="stats.html" class="menu-item">📊 Stats</a>
-        <a href="faq.html" class="menu-item">❓ FAQ</a>
-        <a href="changelog.html" class="menu-item">📝 Changelog</a>
-        <a href="team.html" class="menu-item">🌸 Team</a>
-        <a href="qr.html" class="menu-item">📱 QR Code</a>
+  <header class="appbar site-header">
+    <div class="appbar-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</a>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#faces">Faces</a>
+        <a class="tab" href="#play">Play</a>
+        <a class="tab" href="#about">About</a>
+      </nav>
+
+      <div class="appbar-actions">
+        <span id="lang-slot"></span>
+        <a class="appbar-link hide-mobile" href="volunteer.html">Volunteer Hub</a>
+        <div class="menu-wrapper">
+          <button id="customize-fab" class="icon-btn" aria-label="Customize display" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          </button>
+          <div id="customize-panel" class="customize-panel hidden">
+            <div class="customize-header">
+              <h3>Display settings</h3>
+              <button id="close-customize" class="modal-close" aria-label="Close" type="button">×</button>
+            </div>
+
+            <div class="customize-group">
+              <label>Theme</label>
+              <button id="theme-toggle" class="customize-btn" type="button">🌙 Dark Mode</button>
+            </div>
+
+            <div class="customize-group">
+              <label>Music</label>
+              <button id="music-toggle" class="customize-btn" type="button">🔇 Play Music</button>
+              <select id="music-select" class="customize-select" aria-label="Music">
+                <option value="assets/music/musique.mp3">🎵 Can-Can (Default)</option>
+                <option value="assets/music/german.mp3">🎧 Lofi German</option>
+                <option value="assets/music/mongol.mp3">🐎 Mongol Throats</option>
+                <option value="assets/music/russian.mp3">🌿 Russian Sounds</option>
+                <option value="none">🔇 No Music</option>
+              </select>
+            </div>
+
+            <div class="customize-group">
+              <label>Text Size</label>
+              <div class="size-buttons">
+                <button class="size-btn" data-size="small" type="button">A-</button>
+                <button class="size-btn active" data-size="normal" type="button">A</button>
+                <button class="size-btn" data-size="large" type="button">A+</button>
+              </div>
+            </div>
+
+            <div class="customize-group">
+              <label>Page Width</label>
+              <div class="size-buttons">
+                <button class="width-btn" data-width="normal" type="button">Normal</button>
+                <button class="width-btn" data-width="wide" type="button">Full</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-wrapper">
+          <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Open menu" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div id="menu-dropdown" class="menu-dropdown hidden">
+            <a href="volunteer.html" class="menu-item">Volunteer Hub</a>
+            <a href="stats.html" class="menu-item">Stats</a>
+            <a href="faq.html" class="menu-item">FAQ</a>
+            <a href="changelog.html" class="menu-item">Changelog</a>
+            <a href="team.html" class="menu-item">Team</a>
+            <a href="qr.html" class="menu-item">QR Code</a>
+            <button id="suggest-fab" class="menu-item" aria-label="Suggest an idea" type="button">Suggest an idea</button>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <!-- Fleurs lévitantes du titre -->
-    <span class="levitating-flower f1" aria-hidden="true">🌸</span>
-    <span class="levitating-flower f2" aria-hidden="true">🌸</span>
-    
-    <h1>GRADEETING</h1>
-    <p class="tagline">✨ Discover the stars of Aivancity ✨</p>
-    <p class="volunteer-callout">Already a volunteer? <a href="volunteer.html">Access your hub here</a></p>
-    <nav class="header-nav">
-      <button id="nav-about" class="nav-link" type="button">🌸 About</button>
-      <button id="nav-volunteer" class="nav-link" type="button">✨ Become a volunteer</button>
-    </nav>
-
-    <!-- Publicités pour les jeux (dans le flux normal → ne chevauchent plus le reste du header) -->
-    <div class="game-promos">
-      <a href="game-guess-who.html" class="game-promo1">
-        <span class="promo-icon" aria-hidden="true">🕵️‍♂️</span>
-        <div class="promo-text">
-          <strong>🎮Guess Who?🎮</strong>
-          <span>Detective-style</span>
-        </div>
-      </a>
-
-      <a href="game-swipe.html" class="game-promo" style="background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);">
-        <span class="promo-icon" aria-hidden="true">❤️</span>
-        <div class="promo-text">
-          <strong>🎮Swipe & Meet🎮!</strong>
-          <span>Tinder-style</span>
-        </div>
-      </a>
     </div>
   </header>
 
-  <div id="stats-bar" class="stats-bar">
-    <span class="stat-item">🌸 <strong id="stat-volunteers">—</strong> volunteers</span>
-    <span class="stat-sep">·</span>
-    <span class="stat-item">💬 <strong id="stat-comments">—</strong> comments</span>
-    <span class="stat-sep">·</span>
-    <span class="stat-item">🎓 <strong id="stat-teachers">—</strong> teachers</span>
-  </div>
+  <main>
+    <!-- Accueil -->
+    <section class="hero page">
+      <div class="hero-text">
+        <h1>Put names to faces.</h1>
+        <p class="hero-lede">These are the Aivancity students and teachers who'd like you to say hi. Find someone, learn their name, then go and talk to them.</p>
+        <div class="hero-actions">
+          <button id="nav-volunteer" class="btn btn-primary" type="button">Add your face</button>
+          <button id="nav-about" class="btn btn-quiet" type="button">How it works</button>
+        </div>
+        <p class="volunteer-callout">Already a volunteer? <a href="volunteer.html">Access your hub here</a></p>
 
-  <!-- Star of the day -->
-  <div id="featured-section" class="featured-section hidden">
-    <div class="featured-badge">⭐ Star of the day</div>
-    <div class="featured-content">
-      <img id="featured-photo" class="featured-photo" alt="" loading="lazy">
-      <div class="featured-info">
-        <h2 id="featured-name"></h2>
-        <p id="featured-desc"></p>
-        <p class="featured-joke" id="featured-joke"></p>
+        <div id="stats-bar" class="stats-bar">
+          <span class="stat-item"><strong id="stat-volunteers">—</strong> volunteers</span>
+          <span class="stat-item"><strong id="stat-teachers">—</strong> teachers</span>
+          <span class="stat-item"><strong id="stat-comments">—</strong> comments</span>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <div class="filters">
-    <input type="text" id="search-input" placeholder="Search by name...">
-    <select id="class-filter">
-      <option value="">All classes</option>
-    </select>
-    <button id="clear-filters" type="button">Clear</button>
-  </div>
+      <!-- Visage du jour -->
+      <aside id="featured-section" class="featured-section hidden" aria-label="Today's face">
+        <p class="featured-badge">Today's face</p>
+        <div class="featured-content">
+          <div class="featured-photo-wrap">
+            <img id="featured-photo" class="featured-photo" alt="" loading="lazy">
+          </div>
+          <div class="nametag featured-tag">
+            <span class="nametag-strip"><span class="nametag-hello">Hello</span><span class="nametag-sub">my name is</span></span>
+            <span id="featured-name" class="nametag-name"></span>
+          </div>
+        </div>
+        <div class="featured-info">
+          <p id="featured-desc"></p>
+          <p class="featured-joke" id="featured-joke"></p>
+        </div>
+      </aside>
+    </section>
 
-  <p class="hint">👇 Tap on a card to discover more about a volunteer</p>
+    <!-- Les visages -->
+    <section id="faces" class="faces page">
+      <div class="faces-head">
+        <h2>Faces</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search by name..." aria-label="Search by name">
+          <select id="class-filter" aria-label="Class">
+            <option value="">All classes</option>
+          </select>
+          <button id="clear-filters" class="btn btn-quiet btn-small" type="button">Clear</button>
+        </div>
+      </div>
 
-  <div id="volunteers-list">
-    <!-- Volunteer cards will appear here -->
-  </div>
+      <div id="volunteers-list">
+        <!-- Volunteer cards will appear here -->
+      </div>
 
-  <div id="volunteer-detail" style="display: none;">
-    <button id="back-button">← Back to list</button>
-    <div id="detail-content">
-      <!-- Détail du volontaire et commentaires -->
-    </div>
-  </div>
+      <div id="volunteer-detail" style="display: none;">
+        <button id="back-button" class="btn btn-quiet btn-small" type="button">← Back to list</button>
+        <div id="detail-content">
+          <!-- Détail du volontaire et commentaires -->
+        </div>
+      </div>
+    </section>
 
-  <!-- Divider -->
-  <div class="section-divider" aria-hidden="true">
-    <span class="divider-line"></span>
-    <span class="divider-flower">🌸</span>
-    <span class="divider-line"></span>
-  </div>
+    <!-- Rejoindre -->
+    <section class="become-volunteer page">
+      <div class="join-panel">
+        <div class="join-text">
+          <h2>Want people to know your name?</h2>
+          <p>Add a photo and a few words about yourself. The admin checks every profile before it goes up, and you can ask to remove yours at any time.</p>
+        </div>
+        <button id="open-signup" class="btn btn-primary" type="button">Add your face</button>
+      </div>
+    </section>
 
-  <div class="become-volunteer">
-    <button id="open-signup">🌸 Become a volunteer</button>
-  </div>
+    <!-- Jeux -->
+    <section id="play" class="break-section page">
+      <div class="section-head">
+        <h2>Play</h2>
+        <p class="break-intro">Short games that help names stick.</p>
+      </div>
 
-  <!-- Divider -->
-  <div class="section-divider" aria-hidden="true">
-    <span class="divider-line"></span>
-    <span class="divider-flower">🐝</span>
-    <span class="divider-line"></span>
-  </div>
+      <div class="play-links">
+        <a href="game-guess-who.html" class="play-link">
+          <span class="play-link-icon" aria-hidden="true">🕵️</span>
+          <span class="play-link-text">
+            <strong>Guess Who?</strong>
+            <span>Read the clue and rule people out until one face is left.</span>
+          </span>
+        </a>
+        <a href="game-swipe.html" class="play-link">
+          <span class="play-link-icon" aria-hidden="true">👋</span>
+          <span class="play-link-text">
+            <strong>Swipe &amp; Meet</strong>
+            <span>Go through faces one by one and keep the people you'd like to meet.</span>
+          </span>
+        </a>
+      </div>
 
-  <!-- Take a break -->
-  <section class="break-section">
-    <h2>🌸 Take a break</h2>
-    <p class="break-intro">A little garden to relax between two profiles.</p>
-
-    <div class="games-grid">
-      <!-- Grow a Flower -->
-      <div class="game-card">
-        <h3>🌱 Grow a Flower</h3>
-        <p class="game-subtitle">Click to water and watch it bloom.</p>
-
-        <div class="grow-stage">
-          <div class="grow-plant" id="grow-plant">🌱</div>
-          <div class="grow-pot"></div>
+      <div class="games-grid">
+        <!-- Campus Match -->
+        <div class="game-card game-card--match">
+          <h3>🎲 Campus Match</h3>
+          <p class="game-subtitle">Discover a random volunteer.</p>
+          <div id="match-card" class="match-stage">
+            <p class="muted">Click below to start!</p>
+          </div>
+          <button id="match-btn" class="btn btn-quiet btn-small game-btn" type="button">🎲 Draw a card</button>
         </div>
 
-        <button id="grow-water" class="game-btn" type="button">💧 Water</button>
-        <p class="game-score">Flowers grown: <strong id="grow-count">0</strong></p>
-      </div>
-
-      <!-- Flower Memory -->
-      <div class="game-card">
-        <h3>🌸 Flower Memory</h3>
-        <p class="game-subtitle">Match the flowers.</p>
-
-        <div class="memory-grid" id="memory-grid"></div>
-
-        <button id="memory-reset" class="game-btn" type="button">🔄 New game</button>
-        <p class="game-score">Pairs found: <strong id="memory-pairs">0</strong> / 4</p>
-      </div>
-
-      <!-- Matchmaking -->
-      <div class="game-card">
-        <h3>🎲 Campus Match</h3>
-        <p class="game-subtitle">Discover a random volunteer.</p>
-        
-        <div id="match-card" style="min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-          <p style="color: var(--text-muted); font-style: italic;">Click below to start!</p>
+        <!-- Flower Memory -->
+        <div class="game-card">
+          <h3>🌸 Flower Memory</h3>
+          <p class="game-subtitle">Match the flowers.</p>
+          <div class="memory-grid" id="memory-grid"></div>
+          <div class="game-foot">
+            <p class="game-score">Pairs found: <strong id="memory-pairs">0</strong> / 4</p>
+            <button id="memory-reset" class="btn btn-quiet btn-small game-btn" type="button">🔄 New game</button>
+          </div>
         </div>
 
-        <button id="match-btn" class="game-btn" type="button">🎲 Draw a card</button>
+        <!-- Grow a Flower -->
+        <div class="game-card">
+          <h3>🌱 Grow a Flower</h3>
+          <p class="game-subtitle">Click to water and watch it bloom.</p>
+          <div class="grow-stage">
+            <div class="grow-plant" id="grow-plant">🌱</div>
+            <div class="grow-pot"></div>
+          </div>
+          <div class="game-foot">
+            <p class="game-score">Flowers grown: <strong id="grow-count">0</strong></p>
+            <button id="grow-water" class="btn btn-quiet btn-small game-btn" type="button">💧 Water</button>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Divider -->
-  <div class="section-divider" aria-hidden="true">
-    <span class="divider-line"></span>
-    <span class="divider-flower">💡</span>
-    <span class="divider-line"></span>
-  </div>
-
-  <section class="about-section">
-    <div class="about-header">
-      <div class="about-title-icon">🌸</div>
-      <div>
+    <!-- À propos -->
+    <section id="about" class="about-section page">
+      <div class="section-head">
         <h2>About Gradeeting</h2>
         <p class="about-subtitle">A voluntary platform by and for Aivancity students</p>
       </div>
-    </div>
 
-    <div class="about-cards">
+      <div class="about-cards">
+        <article class="about-card">
+          <h3>What is Gradeeting?</h3>
+          <p>
+            Gradeeting helps you recognize faces on campus and start conversations more easily —
+            especially if you are shy or new. Volunteers choose to appear with a photo and a short
+            description, so you can discover the community at your own pace.
+          </p>
+        </article>
 
-      <!-- Carte : What is it -->
-      <article class="about-card">
-        <div class="about-card-icon">✨</div>
-        <h3>What is Gradeeting?</h3>
-        <p>
-          Gradeeting helps you recognize faces on campus and start conversations more easily —
-          especially if you are shy or new. Volunteers choose to appear with a photo and a short
-          description, so you can discover the community at your own pace.
-        </p>
-      </article>
+        <article class="about-card">
+          <h3>The rules</h3>
+          <ul class="about-rules">
+            <li><strong>100% voluntary.</strong> Only volunteers appear.</li>
+            <li><strong>No account needed.</strong> Comments are anonymous.</li>
+            <li><strong>Be honest, but kind.</strong> Feedback should help, not hurt.</li>
+            <li><strong>Negative comments need an explanation</strong>, or they will be rejected.</li>
+            <li><strong>Moderated.</strong> All comments are reviewed before appearing.</li>
+          </ul>
+        </article>
 
-      <!-- Carte : Rules -->
-      <article class="about-card">
-        <div class="about-card-icon">📖</div>
-        <h3>The rules</h3>
-        <ul class="about-rules">
-          <li><strong>100% voluntary.</strong> Only volunteers appear.</li>
-          <li><strong>No account needed.</strong> Comments are anonymous.</li>
-          <li><strong>Be honest, but kind.</strong> Feedback should help, not hurt.</li>
-          <li><strong>Negative comments need an explanation</strong>, or they will be rejected.</li>
-          <li><strong>Moderated.</strong> All comments are reviewed before appearing.</li>
-        </ul>
-      </article>
+        <article class="about-card">
+          <h3>Legal &amp; privacy</h3>
+          <p>
+            This is a student project. Photos and names are published only with the explicit
+            consent of the volunteers. Any volunteer can request the removal of their profile
+            or a comment at any time.
+          </p>
+          <p class="about-small">
+            No personal data is collected from visitors, and no cookies or tracking are used.
+          </p>
+        </article>
+      </div>
 
-      <!-- Carte : Legal -->
-      <article class="about-card">
-        <div class="about-card-icon">🔒</div>
-        <h3>Legal & privacy</h3>
-        <p>
-          This is a student project. Photos and names are published only with the explicit
-          consent of the volunteers. Any volunteer can request the removal of their profile
-          or a comment at any time.
-        </p>
-        <p class="about-small">
-          No personal data is collected from visitors, and no cookies or tracking are used.
-        </p>
-      </article>
-
-    </div>
-
-    <!-- Contact highlight -->
-    <div class="about-contact">
-      <div class="about-contact-icon">💌</div>
-      <div class="about-contact-text">
+      <div class="about-contact">
         <strong>Any question?</strong>
         To become a volunteer, request removal or report a comment, just use the buttons on the platform.
-        For anything else, contact the admin directly at school — <strong>PGE2 EN</strong>.
+        For anything else, contact the admin directly at school —
+        <strong>PGE2 EN</strong>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <button id="back-to-top" class="back-to-top hidden" aria-label="Back to top">↑</button>
+  <button id="back-to-top" class="back-to-top hidden" aria-label="Back to top" type="button">↑</button>
 
   <footer class="site-footer">
-    <div class="footer-brand">GRADEETING</div>
-    <p class="footer-tagline">✨ Discover the stars of Aivancity ✨</p>
-    <nav class="footer-links">
-      <button id="footer-about" class="footer-link" type="button">About</button>
-      <button id="footer-volunteer" class="footer-link" type="button">Become a volunteer</button>
-      <button id="footer-suggest" class="footer-link" type="button">Suggest an idea</button>
-      <a href="faq.html" class="footer-link">FAQ</a>
-      <a href="stats.html" class="footer-link">📊 Stats</a>
-      <a href="changelog.html" class="footer-link">Changelog</a>
-      <a href="team.html" class="footer-link">Team</a>
-      <a href="volunteer.html" class="footer-link">🔐 Volunteer Hub</a>
-    </nav>
-    <p class="footer-credits">Aivancity student project — <span id="year"></span></p>
-    <p class="visit-count">👀 <span id="visit-total">—</span> visits so far</p>
+    <div class="page">
+      <div class="footer-brand"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</div>
+      <nav class="footer-links">
+        <button id="footer-about" class="footer-link" type="button">About</button>
+        <button id="footer-volunteer" class="footer-link" type="button">Become a volunteer</button>
+        <button id="footer-suggest" class="footer-link" type="button">Suggest an idea</button>
+        <a href="faq.html" class="footer-link">FAQ</a>
+        <a href="stats.html" class="footer-link">Stats</a>
+        <a href="changelog.html" class="footer-link">Changelog</a>
+        <a href="team.html" class="footer-link">Team</a>
+        <a href="volunteer.html" class="footer-link">Volunteer Hub</a>
+      </nav>
+      <p class="footer-credits">Aivancity student project — <span id="year"></span></p>
+      <p class="visit-count"><span id="visit-total">—</span> visits so far</p>
+    </div>
   </footer>
 
   <!-- Modal d'inscription -->
   <div id="signup-modal" class="modal hidden">
-    <div class="modal-content">
-      <button id="close-signup" class="modal-close">×</button>
-      <h2>Become a volunteer</h2>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <button id="close-signup" class="modal-close" aria-label="Close" type="button">×</button>
+      <h2 id="signup-title">Become a volunteer</h2>
       <p class="modal-intro">
         Fill this form to appear on Gradeeting. Your profile will be reviewed by the admin before appearing publicly.
       </p>
 
       <form id="signup-form">
-        <label>Your name *</label>
+        <label class="field-label">Your name *</label>
         <input type="text" name="name" required maxlength="80" placeholder="First name + last initial or full name">
 
-        <label>Your class *</label>
+        <label class="field-label">Your class *</label>
         <input type="text" name="class" required maxlength="40" placeholder="e.g. PGE2 EN">
         <p class="field-hint">Format: PGE1 FR / PGE2 EN / Teacher ...</p>
 
-        <label>Short description *</label>
+        <label class="field-label">Short description *</label>
         <textarea name="description" required maxlength="500" placeholder="A few words about you..."></textarea>
 
-        <label>Pronouns (optional)</label>
+        <label class="field-label">Pronouns (optional)</label>
         <div class="pronoun-choice">
           <label><input type="radio" name="pronouns" value="he"> he</label>
           <label><input type="radio" name="pronouns" value="she"> she</label>
           <label><input type="radio" name="pronouns" value="?"> ?</label>
         </div>
 
-        <label>Social links (optional, leave blank if you don't want to share)</label>
-        <input type="text" name="instagram" maxlength="50" placeholder="Instagram username">
-        <input type="text" name="snapchat" maxlength="50" placeholder="Snapchat username">
-        <input type="url" name="linkedin" maxlength="200" placeholder="LinkedIn profile URL">
-        <input type="email" name="contact_email" maxlength="100" placeholder="Contact email">
+        <label class="field-label">Social links (optional, leave blank if you don't want to share)</label>
+        <div class="field-stack">
+          <input type="text" name="instagram" maxlength="50" placeholder="Instagram username">
+          <input type="text" name="snapchat" maxlength="50" placeholder="Snapchat username">
+          <input type="url" name="linkedin" maxlength="200" placeholder="LinkedIn profile URL">
+          <input type="email" name="contact_email" maxlength="100" placeholder="Contact email">
+        </div>
 
-        <label>Your photo *</label>
+        <label class="field-label">Your photo *</label>
         <input type="file" name="photo" accept="image/*" required>
 
         <label class="consent-label">
           <input type="checkbox" name="consent" required>
-          I agree that my name, class, photo and description appear publicly on Gradeeting.
-          I understand I can ask for removal at any time by contacting the admin.
+          <span>I agree that my name, class, photo and description appear publicly on Gradeeting.
+          I understand I can ask for removal at any time by contacting the admin.</span>
         </label>
 
-        <button type="submit" id="signup-submit">Submit</button>
+        <button type="submit" id="signup-submit" class="btn btn-primary btn-block">Submit</button>
         <div id="signup-message" class="form-message"></div>
       </form>
     </div>
   </div>
 
-  <!-- Floating suggestion button -->
-  <button id="suggest-fab" class="suggest-fab" aria-label="Suggest an idea" type="button">
-    💡
-  </button>
-
   <!-- Suggestion modal -->
   <div id="suggest-modal" class="modal hidden">
-    <div class="modal-content">
-      <button id="suggest-close" class="modal-close" aria-label="Close">×</button>
-      <h2>💡 Suggest an idea</h2>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="suggest-title">
+      <button id="suggest-close" class="modal-close" aria-label="Close" type="button">×</button>
+      <h2 id="suggest-title">Suggest an idea</h2>
       <p class="modal-intro">
         Have an idea to improve Gradeeting? Share it with the admin.
         It can be a feature, a fix, a design idea — anything.
       </p>
 
       <form id="suggest-form">
-        <label>Your idea</label>
+        <label class="field-label">Your idea</label>
         <textarea name="body" required maxlength="1000" placeholder="I think it would be great if..."></textarea>
 
-        <button type="submit" id="suggest-submit">Send suggestion</button>
+        <button type="submit" id="suggest-submit" class="btn btn-primary btn-block">Send suggestion</button>
         <div id="suggest-message" class="form-message"></div>
       </form>
-    </div>
-  </div>
-
-  <!-- Bouton de personnalisation (thème, taille, largeur) -->
-  <button id="customize-fab" class="customize-fab" aria-label="Customize display" type="button">⚙️</button>
-
-  <!-- Panneau de personnalisation -->
-  <div id="customize-panel" class="customize-panel hidden">
-    <div class="customize-header">
-      <h3>⚙️ Display settings</h3>
-      <button id="close-customize" class="modal-close" aria-label="Close">×</button>
-    </div>
-    
-    <div class="customize-group">
-      <label>Theme</label>
-      <button id="theme-toggle" class="customize-btn">🌙 Dark Mode</button>
-    </div>
-
-    <div class="customize-group">
-      <label>Music</label>
-      <button id="music-toggle" class="customize-btn" style="margin-bottom: 0.4rem;">🔇 Play Music</button>
-      
-      <select id="music-select" class="customize-btn" style="padding: 0.5rem; font-size: 0.8rem;">
-        <option value="assets/music/musique.mp3">🎵 Can-Can (Default)</option>
-        <option value="assets/music/german.mp3">🎧 Lofi German</option>
-        <option value="assets/music/mongol.mp3">🐎 Mongol Throats</option>
-        <option value="assets/music/russian.mp3">🌿 Russian Sounds</option>
-        <option value="none">🔇 No Music</option>
-      </select>
-    </div>
-
-    <div class="customize-group">
-      <label>Text Size</label>
-      <div class="size-buttons">
-        <button class="size-btn" data-size="small">A-</button>
-        <button class="size-btn active" data-size="normal">A</button>
-        <button class="size-btn" data-size="large">A+</button>
-      </div>
-    </div>
-
-    <div class="customize-group">
-      <label>Page Width</label>
-      <div class="size-buttons">
-        <button class="width-btn" data-width="normal">Normal</button>
-        <button class="width-btn" data-width="wide">Full</button>
-      </div>
     </div>
   </div>
 

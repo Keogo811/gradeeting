@@ -7,181 +7,23 @@
   <title>Thank you — GRADEETING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cream: #FFF8F2;
-      --cream-deep: #FDEFE6;
-      --white: #FFFFFF;
-      --rose: #E85D75;
-      --rose-deep: #C73E56;
-      --rose-soft: #FBD5DC;
-      --honey: #FFB627;
-      --honey-soft: #FFE4A8;
-      --text: #3D2C2F;
-      --text-muted: #8B7276;
-      --shadow-md: 0 4px 16px rgba(199, 62, 86, 0.08);
-    }
-
-    [data-theme="dark"] {
-      --cream: #1E1819;
-      --cream-deep: #2A2123;
-      --white: #2E2527;
-      --rose: #F07C90;
-      --rose-deep: #E85D75;
-      --rose-soft: #4A2C33;
-      --honey: #FFB627;
-      --honey-soft: #4A3A1E;
-      --text: #F5EBE8;
-      --text-muted: #B8A2A5;
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Nunito', system-ui, sans-serif;
-      background: var(--cream);
-      background-image: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      line-height: 1.6;
-    }
-
-    .thanks-card {
-      background: var(--white);
-      padding: 3rem 2rem;
-      border-radius: 24px;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-      max-width: 500px;
-      width: 100%;
-      border-top: 6px solid var(--honey);
-      animation: card-in 0.5s ease;
-    }
-
-    @keyframes card-in {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .thanks-emoji {
-      font-size: 4rem;
-      line-height: 1;
-      margin-bottom: 1rem;
-      display: block;
-      animation: bounce 2s ease-in-out infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50%      { transform: translateY(-8px) rotate(-4deg); }
-    }
-
-    h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 2rem;
-      color: var(--rose-deep);
-      letter-spacing: 0.03em;
-      margin-bottom: 0.6rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-    }
-
-    p strong { color: var(--rose-deep); }
-
-    .back-btn {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
-      color: white;
-      text-decoration: none;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 1rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 999px;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .back-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(199, 62, 86, 0.2);
-    }
-
-    .footer-note {
-      margin-top: 1.8rem;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 400;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* ---------- Pétales qui tombent ---------- */
-    .petals-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .petal {
-      position: absolute;
-      top: -40px;
-      font-size: 1.1rem;
-      opacity: 0;
-      animation: petal-fall linear infinite;
-      will-change: transform, opacity;
-    }
-
-    @keyframes petal-fall {
-      0% {
-        transform: translateY(-40px) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.55;
-      }
-      50% {
-        transform: translateY(50vh) translateX(20px) rotate(180deg);
-        opacity: 0.55;
-      }
-      90% {
-        opacity: 0.4;
-      }
-      100% {
-        transform: translateY(105vh) translateX(-15px) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    [data-theme="dark"] .petal {
-      opacity: 0.35 !important;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <!-- Pétales qui tombent en arrière-plan -->
-  <div class="petals-container" aria-hidden="true">
-    <span class="petal" style="left: 4%; animation-duration: 18s; animation-delay: 0s;">🌸</span>
-    <span class="petal" style="left: 22%; animation-duration: 20s; animation-delay: 8s;">🌷</span>
-    <span class="petal" style="left: 38%; animation-duration: 24s; animation-delay: 2s;">🌸</span>
-    <span class="petal" style="left: 52%; animation-duration: 19s; animation-delay: 11s;">🌺</span>
-    <span class="petal" style="left: 68%; animation-duration: 21s; animation-delay: 6s;">🌸</span>
-    <span class="petal" style="left: 88%; animation-duration: 17s; animation-delay: 9s;">🌸</span>
-    <span class="petal" style="left: 96%; animation-duration: 23s; animation-delay: 5s;">🌸</span>
-  </div>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</a>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html#faces">Faces</a>
+        <a class="tab" href="index.html#play">Play</a>
+        <a class="tab" href="index.html#about">About</a>
+      </nav>
+      <div class="appbar-actions"><span id="lang-slot"></span></div>
+    </div>
+  </header>
+
   <div class="thanks-card">
     <span class="thanks-emoji">🌸</span>
     <h1 id="thanks-title">Thank you!</h1>

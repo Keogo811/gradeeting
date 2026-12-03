@@ -185,34 +185,57 @@ function renderVolunteers(volunteers) {
   }
 
   volunteers.forEach((v) => {
+    // Une carte = la photo avec un badge "Hello, my name is" collé dessus
     const card = document.createElement("div");
     card.className = "volunteer-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", v.name);
     card.addEventListener("click", () => openVolunteer(v.id));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openVolunteer(v.id);
+      }
+    });
 
+    const photo = document.createElement("div");
+    photo.className = "card-photo";
     const img = document.createElement("img");
     img.src = v.photo_url || PLACEHOLDER;
-    img.alt = v.name;
+    img.alt = "";
     img.loading = "lazy";
     img.addEventListener("error", () => {
       img.src = PLACEHOLDER;
     });
+    photo.appendChild(img);
 
-    const name = document.createElement("h2");
+    const tag = document.createElement("div");
+    tag.className = "nametag card-tag";
+    tag.innerHTML = '<span class="nametag-strip"><span class="nametag-hello">Hello</span><span class="nametag-sub">my name is</span></span>';
+    const name = document.createElement("h3");
+    name.className = "nametag-name";
     name.textContent = v.name;
+    tag.appendChild(name);
+
+    const meta = document.createElement("div");
+    meta.className = "card-meta";
 
     const desc = document.createElement("p");
+    desc.className = "card-desc";
     desc.textContent = v.description || "";
+    meta.appendChild(desc);
 
-    card.appendChild(img);
-    card.appendChild(name);
-    card.appendChild(desc);
+    card.appendChild(photo);
+    card.appendChild(tag);
+    card.appendChild(meta);
 
     const normalizedClass = normalizeClass(v.class);
     if (normalizedClass) {
       const classTag = document.createElement("span");
       classTag.className = "class-tag";
       classTag.textContent = normalizedClass;
-      card.appendChild(classTag);
+      meta.appendChild(classTag);
     }
 
     // Ajout des icônes sociales
@@ -235,7 +258,8 @@ function renderVolunteers(volunteers) {
     if (socialDiv.innerHTML !== "") {
       // Empêcher le clic sur les réseaux de déclencher l'ouverture du profil
       socialDiv.addEventListener("click", (e) => e.stopPropagation());
-      card.appendChild(socialDiv);
+      socialDiv.addEventListener("keydown", (e) => e.stopPropagation());
+      meta.appendChild(socialDiv);
     }
 
     listContainer.appendChild(card);
@@ -374,8 +398,14 @@ async function showVolunteerDetail(volunteerId) {
   // 2. On injecte le HTML avec échappement
   detailContent.innerHTML = `
     <div class="detail-header">
-      <img src="${safePhoto}" alt="${escapeAttr(volunteer.name)}" onerror="this.src='${PLACEHOLDER}'">
-      <div>
+      <div class="detail-photo">
+        <img src="${safePhoto}" alt="${escapeAttr(volunteer.name)}" onerror="this.src='${PLACEHOLDER}'">
+        <div class="nametag detail-tag" aria-hidden="true">
+          <span class="nametag-strip"><span class="nametag-hello">Hello</span><span class="nametag-sub">my name is</span></span>
+          <span class="nametag-name">${escapeHtml(volunteer.name)}</span>
+        </div>
+      </div>
+      <div class="detail-info">
         <h2>${escapeHtml(volunteer.name)}${pronounBadge}</h2>
         ${classLine}
         <p>${escapeHtml(volunteer.description || "")}</p>
@@ -1330,6 +1360,14 @@ if (menuToggle && menuDropdown) {
     }
   });
 
+  // Fermer après avoir choisi une entrée (ex. "Suggest an idea" ouvre une fenêtre)
+  menuDropdown.addEventListener("click", (e) => {
+    if (e.target.closest(".menu-item")) {
+      menuDropdown.classList.add("hidden");
+      menuToggle.classList.remove("open");
+    }
+  });
+
   // Fermer avec la touche Échap
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !menuDropdown.classList.contains("hidden")) {
@@ -1533,7 +1571,7 @@ if (matchBtn && matchCard) {
           <img src="${photo}" class="match-photo" alt="${escapeAttr(randomVol.name)}" onerror="this.src='${PLACEHOLDER}'">
           <div class="match-name">${escapeHtml(randomVol.name)}</div>
           <div class="match-class">${escapeHtml(normalizeClass(randomVol.class) || "")}</div>
-          <button class="match-profile-btn" id="goto-match">Click then look up for profile</button>
+          <button class="match-profile-btn" id="goto-match" type="button">Open profile</button>
         </div>
       `;
 
