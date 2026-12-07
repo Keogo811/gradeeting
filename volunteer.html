@@ -7,34 +7,42 @@
   <title>Volunteer Hub — GRADEETING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body class="pg-hub has-appbar">
+  <!-- Barre d'app (gardée du redesign, habillée à l'ancienne) -->
   <header class="appbar">
     <div class="appbar-inner">
-      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</a>
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>GRADEETING</a>
       <nav class="tabs" aria-label="Sections">
-        <a class="tab" href="index.html#faces">Faces</a>
-        <a class="tab" href="index.html#play">Play</a>
-        <a class="tab" href="index.html#about">About</a>
+        <a class="tab" href="index.html#faces"><span aria-hidden="true">🌸</span> Faces</a>
+        <a class="tab" href="index.html#play"><span aria-hidden="true">🎮</span> Play</a>
+        <a class="tab" href="index.html#about"><span aria-hidden="true">💡</span> About</a>
       </nav>
-      <div class="appbar-actions"><span id="lang-slot"></span></div>
+      <div class="appbar-actions">
+        <span id="lang-slot"></span>
+      </div>
     </div>
   </header>
 
+  <div class="sun-rays" aria-hidden="true"></div>
+  <div class="deco-flower left" aria-hidden="true">🌻</div>
+  <div class="deco-flower right" aria-hidden="true">🌺</div>
+  <div class="deco-bee one" aria-hidden="true">🐝</div>
+  <div class="deco-bee two" aria-hidden="true">🐝</div>
 
   <div class="page">
     <div class="header">
       <a href="index.html" class="back-home">← Back to Gradeeting</a>
-      <h1>Volunteer Hub</h1>
+      <h1>🌸 Volunteer Hub</h1>
       <p>Manage your profile and reply to your comments</p>
     </div>
 
     <!-- VUE D'ERREUR (Si pas de token) -->
-    <div id="error-view" class="card hidden" style="text-align: center;">
-      <h2 style="color: var(--rose-deep); margin-bottom: 1rem;">🔒 Access Denied</h2>
+    <div id="error-view" class="card hidden" style="text-align: center; border-top-color: var(--rose-deep);">
+      <h2 style="font-family: Fredoka; color: var(--rose-deep); margin-bottom: 1rem;">🔒 Access Denied</h2>
       <p style="margin-bottom: 1.5rem;">You need a valid login link to access this page, 🚨this link is given to you by the admin🚨.</p>
       <p style="font-size: 0.95rem; color: var(--text-muted);">Please check your messages (WhatsApp or Email) for the personal link the admin sent you.</p>
       <div class="contact-admin-notice" style="text-align: left; margin-top: 2rem;">
@@ -58,11 +66,11 @@
           <div class="metric-value" id="metric-total">0</div>
           <div class="metric-label">Total Comments</div>
         </div>
-        <div class="metric-card" style="">
+        <div class="metric-card" style="border-top-color: #2b7a4b;">
           <div class="metric-value" id="metric-replied">0</div>
           <div class="metric-label">Replies Sent</div>
         </div>
-        <div class="metric-card" style="">
+        <div class="metric-card" style="border-top-color: var(--rose-deep);">
           <div class="metric-value" id="metric-pending">0</div>
           <div class="metric-label">Awaiting Reply</div>
         </div>
