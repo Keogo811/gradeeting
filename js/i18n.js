@@ -53,35 +53,14 @@
     "Looks like this page wandered off the campus.": "On dirait que cette page s'est perdue sur le campus.",
     "Let's get you back to the stars of Aivancity.": "On te ramène vers les stars d'Aivancity.",
 
-    // ---------- Nouveau design (barre d'app, badges "Hello, my name is") ----------
-    "Gradeeting": "Gradeeting",
+    // ---------- Barre d'app et badges "Hello, my name is" ----------
     "Faces": "Visages",
     "Play": "Jouer",
-    "Stats": "Stats",
-    "QR Code": "QR code",
     "Sections": "Sections",
-    "Put names to faces.": "Mets des noms sur les visages.",
-    "These are the Aivancity students and teachers who'd like you to say hi. Find someone, learn their name, then go and talk to them.":
-      "Voici les étudiants et les profs d'Aivancity qui aimeraient que tu viennes leur dire bonjour. Trouve quelqu'un, retiens son prénom, puis va lui parler.",
-    "Add your face": "Ajoute ton visage",
-    "How it works": "Comment ça marche",
-    "Today's face": "Le visage du jour",
     "Hello": "Bonjour",
     "my name is": "je m'appelle",
-    "Search by name": "Rechercher un nom",
-    "Want people to know your name?": "Tu veux que les gens connaissent ton prénom ?",
-    "Add a photo and a few words about yourself. The admin checks every profile before it goes up, and you can ask to remove yours at any time.":
-      "Ajoute une photo et quelques mots sur toi. L'admin vérifie chaque profil avant sa mise en ligne, et tu peux demander à retirer le tien à tout moment.",
-    "Short games that help names stick.": "Des petits jeux pour retenir les prénoms.",
-    "Read the clue and rule people out until one face is left.": "Lis l'indice et élimine des gens jusqu'à ce qu'il ne reste qu'un visage.",
-    "Swipe & Meet": "Swipe & Meet",
-    "Go through faces one by one and keep the people you'd like to meet.": "Fais défiler les visages un par un et garde ceux que tu aimerais rencontrer.",
     "Open profile": "Voir le profil",
-    "Display settings": "Affichage",
-    "The Team": "L'équipe",
-    "Gradeeting Stats": "Stats de Gradeeting",
     "✨ Bloomed!": "✨ Éclose !",
-    "Suggest an idea": "Suggérer une idée",
 
     // ---------- Accueil : en-tête ----------
     "🎉 Gradeeting v36 is live — Working Volunteer Hub, Magic Links, and two 🎮NEW GAMES🎮!":
@@ -828,13 +807,13 @@
   function updateToggle() {
     if (!toggle) return;
     // Pas de drapeaux : Windows les affiche en lettres ("GB", "FR")
-    // Dans la barre d'app : juste "EN" / "FR", comme dans une vraie app
+    // Dans la barre d'app : version courte "🌐 EN" / "🌐 FR"
     const inline = toggle.classList.contains("lang-toggle--inline");
     if (lang === "fr") {
-      toggle.textContent = inline ? "EN" : "🌐 English";
+      toggle.textContent = inline ? "🌐 EN" : "🌐 English";
       toggle.setAttribute("aria-label", "Switch to English");
     } else {
-      toggle.textContent = inline ? "FR" : "🌐 Français";
+      toggle.textContent = inline ? "🌐 FR" : "🌐 Français";
       toggle.setAttribute("aria-label", "Passer en français");
     }
   }

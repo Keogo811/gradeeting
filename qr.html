@@ -7,27 +7,40 @@
   <title>QR Code — GRADEETING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body class="pg-qr has-appbar">
+  <!-- Barre d'app (gardée du redesign, habillée à l'ancienne) -->
   <header class="appbar">
     <div class="appbar-inner">
-      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</a>
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>GRADEETING</a>
       <nav class="tabs" aria-label="Sections">
-        <a class="tab" href="index.html#faces">Faces</a>
-        <a class="tab" href="index.html#play">Play</a>
-        <a class="tab" href="index.html#about">About</a>
+        <a class="tab" href="index.html#faces"><span aria-hidden="true">🌸</span> Faces</a>
+        <a class="tab" href="index.html#play"><span aria-hidden="true">🎮</span> Play</a>
+        <a class="tab" href="index.html#about"><span aria-hidden="true">💡</span> About</a>
       </nav>
-      <div class="appbar-actions"><span id="lang-slot"></span></div>
+      <div class="appbar-actions">
+        <span id="lang-slot"></span>
+      </div>
     </div>
   </header>
 
+  <!-- Pétales qui tombent en arrière-plan -->
+  <div class="petals-container" aria-hidden="true">
+    <span class="petal" style="left: 4%; animation-duration: 18s; animation-delay: 0s;">🌸</span>
+    <span class="petal" style="left: 22%; animation-duration: 20s; animation-delay: 8s;">🌷</span>
+    <span class="petal" style="left: 38%; animation-duration: 24s; animation-delay: 2s;">🌸</span>
+    <span class="petal" style="left: 52%; animation-duration: 19s; animation-delay: 11s;">🌺</span>
+    <span class="petal" style="left: 68%; animation-duration: 21s; animation-delay: 6s;">🌸</span>
+    <span class="petal" style="left: 88%; animation-duration: 17s; animation-delay: 9s;">🌸</span>
+    <span class="petal" style="left: 96%; animation-duration: 23s; animation-delay: 5s;">🌸</span>
+  </div>
   <div class="qr-card">
-    <div class="brand"><span class="wordmark-mark" aria-hidden="true"></span>gradeeting</div>
-    <div class="tagline">Put names to faces.</div>
+    <div class="brand">GRADEETING</div>
+    <div class="tagline">✨ Discover the stars of Aivancity ✨</div>
 
     <div id="qrcode"></div>
 
